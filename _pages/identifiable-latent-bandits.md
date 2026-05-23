@@ -49,11 +49,6 @@ paper_sections:
       - label: "4"
         title: "Empirical sample-efficiency"
         text: "Shows that, when identifying conditions hold, the algorithms improve over online bandits and offline regression baselines in synthetic and semi-synthetic treatment environments."
-  - title: "Video"
-    video:
-      src: "/assets/papers/identifiable-latent-bandits/video/ilb-video.mp4"
-      poster: "/assets/papers/identifiable-latent-bandits/video/ilb-placeholder-poster.png"
-      caption: "A brief introduction to identifiable latent bandits (ILB)."
   - title: "Motivation"
     description: "For many chronic diseases, treatment is individualized and sequential: patients go through a long process of trying different options over time: <br><strong>How can we use observational data to shorten treatment times?</strong>"
     cards:

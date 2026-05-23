@@ -1,0 +1,12 @@
+{% assign news_entries = include.entries | sort: "date" | reverse %}
+{% assign news_limit = include.limit | default: news_entries.size %}
+
+<ul class="news-list">
+{% for news_item in news_entries limit: news_limit %}
+  {% assign news_text = news_item.text | markdownify | remove: "<p>" | remove: "</p>" | strip %}
+  <li>
+    <time class="news-list__date" datetime="{{ news_item.date | date_to_xmlschema }}">{{ news_item.date | date: "%b %-d, %Y" }}</time>
+    <span class="news-list__text">{{ news_text }}</span>
+  </li>
+{% endfor %}
+</ul>

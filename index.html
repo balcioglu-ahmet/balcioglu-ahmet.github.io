@@ -1,19 +1,23 @@
 ---
 layout: single
 permalink: /
-title: "about"
 author_profile: true
 ---
 
-<p>I am a PhD student at Chalmers University of Technology, advised by Fredrik Johansson and <a href="https://sites.google.com/view/devdattdubhashi/home">Devdatt Dubhashi</a>. I received an Honours Bachelor of Science from the University of Toronto in November 2018, where I majored in physics and minored in mathematics and statistics. I obtained my master's in statistics at Yildiz Technical University in August 2022.</p>
+<h2 class="no-underline">about me</h2>
+<p>I am a PhD student at Chalmers University of Technology,
+  advised by <a href="https://fredjo.com">Fredrik Johansson</a>
+  and <a href="https://sites.google.com/view/devdattdubhashi/home">Devdatt Dubhashi</a>. I received an Honours Bachelor of Science from the University of Toronto in November 2018, where I majored in physics and minored in mathematics and statistics. I obtained my master's in statistics at Yildiz Technical University in August 2022.</p>
+<p>I am currently in the <a href="https://www.healthyai.se">Healthy AI Lab</a> at Chalmers. My research focuses on non-linear independent component analysis and causal representation learning.</p>
 
-<p>I am currently in the <a href="https://www.healthyai.se">Healthy AI Lab</a> at Chalmers. My research focuses on non-linear independent component analysis and causal representation learning. I have broad machine learning experience across NLP, outlier detection, and neural graphics.</p>
+<p>I have broad machine learning experience across NLP, outlier detection, and neural graphics</p>
 
-<h2>research interests</h2>
+<p>My research focuses on non-linear independent component analysis,
+  identifiable representations and their applications to decision-making, 
+  and contrastive learning with downstream performance guarantees. 
+  You can see my publications on the <a href="/publications/">publications</a> page.</p>
 
-<ul>
-  <li>Non-linear independent component analysis</li>
-  <li>Contrastive learning and downstream guarantees</li>
-  <li>Identifiable latent variable models for decision-making</li>
-  <li>Robust statistics and outlier detection</li>
-</ul>
+<h2><a class="section-link" href="/news/">news</a></h2>
+
+{% assign news_page = site.pages | where: "path", "_pages/news.md" | first %}
+{% include news-list.html entries=news_page.news limit=5 %}

@@ -184,8 +184,10 @@
     color: var(--global-masthead-link-color);
     text-decoration: none;
 
-    &:hover {
-      color: var(--global-masthead-link-color-hover);
+    &:hover,
+    &:focus,
+    &:active {
+      color: var(--news-date-color);
     }
   }
 
@@ -260,6 +262,16 @@
     }
   }
 
+  .masthead__menu-item--lg a:hover,
+  .masthead__menu-item--lg a:focus,
+  .masthead__menu-item--lg a:active {
+    color: var(--global-masthead-link-color);
+  }
+
+  .visible-links .masthead__menu-item--lg a:before {
+    display: none;
+  }
+
   .hidden-links {
     position: absolute;
     top: 100%;
@@ -277,7 +289,7 @@
       font-size: $type-size-5;
 
       &:hover {
-        color: var(--global-masthead-link-color-hover);
+        color: var(--news-date-color);
         background: var(--global-border-color);
       }
     }

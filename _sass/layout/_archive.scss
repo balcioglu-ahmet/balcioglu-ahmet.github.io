@@ -15,7 +15,7 @@
   }
 
   a {
-    text-decoration: underline;
+    text-decoration: none;
 
     &:hover {
       text-decoration: underline;
@@ -80,13 +80,13 @@
   }
 
   .archive__item-title {
-    text-decoration: underline;
+    text-decoration: none;
   }
 }
 
 .publications-intro {
   margin: 0 0 1.5rem;
-  color: var(--global-text-color-light);
+  color: var(--global-text-color);
   font-size: 0.95em;
 }
 
@@ -94,9 +94,10 @@
   margin: 1.75rem 0 0.75rem;
   padding-bottom: 0.2rem;
   border-bottom: 1px solid var(--global-border-color);
-  color: var(--global-base-color);
+  color: #8a8a8a;
   font-size: $type-size-4;
   font-weight: 700;
+  text-align: right;
 }
 
 .talk-year {

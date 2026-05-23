@@ -59,7 +59,7 @@ layout: default
   {% endif %}
 
   {% for section in page.paper_sections %}
-    <section class="paper-section">
+    <section class="paper-section"{% if section.id %} id="{{ section.id | slugify }}"{% endif %}>
       <div class="paper-container">
         {% if section.title %}<h2>{{ section.title }}</h2>{% endif %}
         {% if section.description %}<p class="paper-section-description">{{ section.description }}</p>{% endif %}
@@ -99,6 +99,15 @@ layout: default
           </div>
         {% endif %}
 
+        {% if section.tldr %}
+          <aside class="paper-tldr">
+            <p class="paper-tldr__label">{{ section.tldr.label | default: "TL;DR" }}</p>
+            <div class="paper-tldr__body">
+              <p>{{ section.tldr.text }}</p>
+            </div>
+          </aside>
+        {% endif %}
+
         {% if section.paragraphs %}
           <div class="paper-content">
             {% for paragraph in section.paragraphs %}
@@ -128,7 +137,7 @@ layout: default
         {% endif %}
 
         {% if section.figures %}
-          <div class="paper-figure-grid">
+          <div class="paper-figure-grid{% if section.figures_layout %} paper-figure-grid--{{ section.figures_layout }}{% endif %}">
             {% for figure in section.figures %}
               <figure class="paper-figure-card{% if figure.size %} paper-figure-card--{{ figure.size }}{% endif %}">
                 {% if figure.src contains "://" %}

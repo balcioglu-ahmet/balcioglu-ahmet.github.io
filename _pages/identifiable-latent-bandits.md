@@ -34,6 +34,18 @@ paper_sections:
       label: "TL;DR"
       text: >
         We propose a way to learn nonlinear latent variable models (LVMs) for latent bandits and show that the learned representation is identifiable enough for decision-making. This leads to bandit algorithms that improve over purely online bandits and offline regression baselines in treatment environments.
+  - title: "Motivation"
+    description: "For many chronic diseases, treatment is individualized and sequential: patients go through a long process of trying different options over time: <br><strong>How can we use observational data to shorten treatment times?</strong>"
+    cards:
+      - label: "Why latent bandits?"
+        title: "Context alone is not enough"
+        text: "A single observed context can be noisy and incomplete. The optimal action may depend on a stable latent state that only becomes clear across repeated observations."
+      - label: "Why identifiability?"
+        title: "Many latent models fit the same data"
+        text: "A learned LVM must recover the structure needed for decision-making — fitting the data well is not sufficient. Identifiability specifies the conditions under which this recovery is possible."
+      - label: "Why observational data?"
+        title: "Exploration is expensive"
+        text: "Historical decisions and outcomes can hasten personalization, reducing the amount of online exploration required for a new instance."
   - title: "Abstract"
     paragraphs:
       - >
@@ -57,20 +69,8 @@ paper_sections:
       - label: "4"
         title: "Sample-efficiency"
         text: "Our experiments show that, when identifying conditions hold, our algorithms improve over online bandits and offline regression baselines in synthetic and semi-synthetic treatment environments."
-  - title: "Motivation"
-    description: "For many chronic diseases, treatment is individualized and sequential: patients go through a long process of trying different options over time: <br><strong>How can we use observational data to shorten treatment times?</strong>"
-    cards:
-      - label: "Why latent bandits?"
-        title: "Context alone is not enough"
-        text: "A single observed context can be noisy and incomplete. The optimal action may depend on a stable latent state that only becomes clear across repeated observations."
-      - label: "Why identifiability?"
-        title: "Many latent models fit the same data"
-        text: "A learned LVM must recover the structure needed for decision-making — fitting the data well is not sufficient. Identifiability specifies the conditions under which this recovery is possible."
-      - label: "Why observational data?"
-        title: "Exploration is expensive"
-        text: "Historical decisions and outcomes can hasten personalization, reducing the amount of online exploration required for a new instance."
   - id: "offline"
-    title: "Offline Data: Identifiability & Estimation"
+    title: "Offline: Identifiability & Estimation"
     paragraphs:
       - >
         In the offline stage, we learn from historical records of instance data using our mean contrastive objective: given a context observation, predict which historical instance generated it. For our identifiability guarantees we assume that each instance is generated according to strucutral equations given below.

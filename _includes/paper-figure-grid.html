@@ -1,0 +1,14 @@
+<div class="paper-figure-grid{% if include.section.figures_layout %} paper-figure-grid--{{ include.section.figures_layout }}{% endif %}">
+  {% for figure in include.section.figures %}
+    {% assign figure_size = figure["size"] %}
+    <figure class="paper-figure-card{% if figure_size %} paper-figure-card--{{ figure_size }}{% endif %}">
+      {% if figure.src contains "://" %}
+        {% assign figure_src = figure.src %}
+      {% else %}
+        {% assign figure_src = figure.src | prepend: include.base_path %}
+      {% endif %}
+      <img src="{{ figure_src }}" alt="{{ figure.alt | default: figure.caption | default: include.section.title }}">
+      {% if figure.caption %}<figcaption>{{ figure.caption }}</figcaption>{% endif %}
+    </figure>
+  {% endfor %}
+</div>

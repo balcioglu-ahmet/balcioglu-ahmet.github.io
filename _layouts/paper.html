@@ -112,6 +112,9 @@ layout: default
           <div class="paper-content">
             {% for paragraph in section.paragraphs %}
               <p>{{ paragraph }}</p>
+              {% if section.figures_position == "after-first-paragraph" and forloop.first and section.figures %}
+                {% include paper-figure-grid.html section=section base_path=base_path %}
+              {% endif %}
             {% endfor %}
           </div>
         {% endif %}
@@ -136,20 +139,8 @@ layout: default
           </div>
         {% endif %}
 
-        {% if section.figures %}
-          <div class="paper-figure-grid{% if section.figures_layout %} paper-figure-grid--{{ section.figures_layout }}{% endif %}">
-            {% for figure in section.figures %}
-              <figure class="paper-figure-card{% if figure.size %} paper-figure-card--{{ figure.size }}{% endif %}">
-                {% if figure.src contains "://" %}
-                  {% assign figure_src = figure.src %}
-                {% else %}
-                  {% assign figure_src = figure.src | prepend: base_path %}
-                {% endif %}
-                <img src="{{ figure_src }}" alt="{{ figure.alt | default: figure.caption | default: section.title }}">
-                {% if figure.caption %}<figcaption>{{ figure.caption }}</figcaption>{% endif %}
-              </figure>
-            {% endfor %}
-          </div>
+        {% if section.figures and section.figures_position != "after-first-paragraph" %}
+          {% include paper-figure-grid.html section=section base_path=base_path %}
         {% endif %}
       </div>
     </section>

@@ -4,10 +4,9 @@ title: "news"
 permalink: /news/
 author_profile: true
 news:
-  - date: 2024-11-01
+  - date: 2026-05-07
     text: >-
-      I gave a seminar on noise contrastive estimation and applications to
-      representation learning at the DSAI Seminars at Chalmers.
+      New website, check again for updates!
   - date: 2026-05-10
     text: >-
       Our paper [Identifiable Latent Bandits: Leveraging observational data for

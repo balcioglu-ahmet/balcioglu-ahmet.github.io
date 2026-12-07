@@ -9,9 +9,9 @@
 # Basic Site Settings
 locale                   : "en-UK"
 site_theme               : "default" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
-title                    : "Ahmet Balcioglu"
+title                    : "Ahmet Balcıoğlu"
 title_separator          : "-"
-name                     : &name "Ahmet Balcioglu"
+name                     : &name "Ahmet Balcıoğlu"
 description              : &description "PhD student at Chalmers working on causality and identifiable representation learning to improve decision-making in healthcare."   # Update this with a general description of your site, this is the default if not overridden by a page
 url                      : https://balcioglu-ahmet.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
@@ -24,7 +24,7 @@ repository               : "balcioglu-ahmet/balcioglu-ahmet.github.io"
 author:
   # Biographic information
   avatar           : "profile.jpg"
-  name             : "Ahmet Balcioglu"
+  name             : "Ahmet Balcıoğlu"
   bio              : "PhD student at Chalmers University of Technology"
   location         : "Gothenburg, Sweden"
   employer         : "Chalmers University of Technology"

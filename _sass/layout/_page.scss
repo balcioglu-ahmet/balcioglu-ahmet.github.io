@@ -5,6 +5,7 @@
 #main {
   @include container;
   @include clearfix;
+  width: 100%; // body is a flex column, so without this #main shrinks to its content
   margin-top: 2em;
   padding-left: 1em;
   padding-right: 1em;
@@ -37,6 +38,7 @@
 .page__title {
   margin-top: 0;
   line-height: 1;
+  color: var(--global-accent-color);
 
   & + .page__meta {
     margin-top: -0.5em;
@@ -64,17 +66,7 @@
 }
 
 :root {
-  --news-date-color: rgb(83, 30, 111);
-  --global-link-color: var(--news-date-color);
-  --global-link-color-hover: var(--news-date-color);
-  --global-link-color-visited: var(--news-date-color);
-}
-
-html[data-theme="dark"] {
-  --news-date-color: #f48e3beb;
-  --global-link-color: var(--news-date-color);
-  --global-link-color-hover: var(--news-date-color);
-  --global-link-color-visited: var(--news-date-color);
+  --news-date-color: var(--global-accent-color);
 }
 
 .news-list {
@@ -92,7 +84,7 @@ html[data-theme="dark"] {
 }
 
 .news-list__date {
-  color: var(--news-date-color);
+  color: var(--global-text-color-light);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -170,10 +162,12 @@ html[data-theme="dark"] {
 
   h2 {
     padding-bottom: 0.5em;
-    border-bottom: 1px solid var(--global-border-color);
+    border-bottom: 1px solid var(--global-rule-color);
+    color: var(--global-accent-color);
 
-    a.section-link {
-      color: inherit;
+    a.section-link,
+    a.section-link:visited {
+      color: var(--global-accent-color);
       text-decoration: none;
 
       &:hover {

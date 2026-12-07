@@ -5,7 +5,7 @@ layout: compress
 {% include base_path %}
 
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
+<html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" and page.theme_lock == nil %} data-theme="dark"{% endif %}{% if page.theme_lock %} data-theme-lock="{{ page.theme_lock }}"{% endif %}>
   <head>
     {% include head.html %}
     {% include head/custom.html %}

@@ -2,7 +2,7 @@
     DEFAULT THEME - LIGHT VERSION
     ========================================================================== */
 /* Color codes used for the theme */
-$primary-color              : #2f7f93;
+$primary-color              : #b90428;
 $gray                       : #7a8288;
 $dark-gray                  : mix(#000, $gray, 40%);
 $darker-gray                : mix(#000, $gray, 60%);
@@ -26,23 +26,32 @@ $navicon-height             : 4px;
 $sidebar-link-max-width     : 250px;
 $sidebar-screen-min-width   : 1024px;
 
-/* Default light theme for the site */
+/* Default light theme for the site, colours from the CV:
+   accent = CV accent (#B90428), muted = black!60, rules = black!25 */
 :root {
-    --global-base-color                 : #{$primary-color};
-    --global-bg-color                   : #fff;
-    --global-footer-bg-color            : #f2f3f3;
-    --global-border-color               : #{$lighter-gray};
-    --global-dark-border-color          : #bdc1c4;
-    --global-code-background-color      : #fafafa;
-    --global-code-text-color            : #{$darker-gray};
-    --global-fig-caption-color          : mix(#fff,  #{$dark-gray}, 25%);
-    --global-link-color                 : #52adc8;
-    --global-link-color-hover           : mix(#000, #2f7f93, 25%);
-    --global-link-color-visited         : mix(#fff, #2f7f93, 25%);  
-    --global-masthead-link-color        : #{$dark-gray};
-    --global-masthead-link-color-hover  : mix(#000, #{$gray}, 25%);    
-    --global-text-color                 : #{$dark-gray};
-    --global-text-color-light           : #{$light-gray};
-    --global-thead-color                : #{$lighter-gray};
-}
+    --global-accent-color               : #b90428;
+    --global-accent-color-hover         : #8a031e;
+    --global-accent-soft                : rgba(185, 4, 40, 0.07);
+    --global-accent-border              : rgba(185, 4, 40, 0.35);
+    --global-rule-color                 : #bfbfbf;
+    --global-pill-bg                    : #2f3437;  // project page button, as on the ILB page
+    --global-pill-bg-hover              : #1f2224;
+    --global-pill-text                  : #fff;
 
+    --global-base-color                 : var(--global-accent-color);
+    --global-bg-color                   : #fff;
+    --global-footer-bg-color            : #f7f6f6;
+    --global-border-color               : #e3e3e3;
+    --global-dark-border-color          : #bfbfbf;
+    --global-code-background-color      : #f7f6f6;
+    --global-code-text-color            : #1f1f1f;
+    --global-fig-caption-color          : #666;
+    --global-link-color                 : var(--global-accent-color);
+    --global-link-color-hover           : var(--global-accent-color-hover);
+    --global-link-color-visited         : var(--global-accent-color);
+    --global-masthead-link-color        : #1f1f1f;
+    --global-masthead-link-color-hover  : var(--global-accent-color);
+    --global-text-color                 : #1f1f1f;
+    --global-text-color-light           : #666;
+    --global-thead-color                : #f2f2f2;
+}

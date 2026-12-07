@@ -3,6 +3,7 @@ layout: paper
 title: "ILB"
 permalink: /identifiable-latent-bandits/
 hide_masthead: true
+theme_lock: light   # keeps the pre-CV colours and disables dark mode
 paper_title: "Identifiable Latent Bandits"
 description: "Leveraging observational data for personalized decision-making"
 paper_authors:

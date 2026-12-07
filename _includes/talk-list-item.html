@@ -22,7 +22,7 @@
 
   {% if has_link %}
     <p class="talk-list__links">
-      <a class="publication-list__button" href="{{ slides_url }}">{{ post.linklabel | default: "pdf" }}</a>
+      <a class="publication-list__button{% if post.linklabel == "project page" %} publication-list__button--project{% endif %}" href="{{ slides_url }}">{{ post.linklabel | default: "pdf" }}</a>
     </p>
   {% endif %}
 </li>

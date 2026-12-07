@@ -3,7 +3,7 @@
     ========================================================================== */
 
 /* Color codes used for the theme */
-$primary-color              : #0ea1c5;
+$primary-color              : #e35d69;
 $gray                       : #7a8288;
 $dark-gray                  : mix(#000, $gray, 40%);
 $darker-gray                : mix(#000, $gray, 60%);
@@ -34,23 +34,32 @@ $navicon-height             : 4px;
 $sidebar-link-max-width     : 250px;
 $sidebar-screen-min-width   : 1024px;
 
-/* Dark theme for the site */
+/* Dark theme for the site: the CV accent lightened just enough to stay
+   readable on a warm near-black background */
 html[data-theme="dark"] {
-    --global-base-color                 : #{$primary-color};
-    --global-bg-color                   : #{$background};
-    --global-footer-bg-color            : #{$background};
-    --global-border-color               : #{$light-gray};
-    --global-dark-border-color          : #{$background-light};
-    --global-code-background-color      : #fafafa;
-    --global-code-text-color            : #{$darker-gray};
-    --global-fig-caption-color          : #{$light-gray};
-    --global-link-color                 : #{$link};
-    --global-link-color-hover           : #{$link-dark};
-    --global-link-color-visited         : #{$link-light};
-    --global-masthead-link-color        : #{$text};
-    --global-masthead-link-color-hover  : #{$primary-color};
-    --global-text-color                 : #{$text};
-    --global-text-color-light           : #f3f3f3;
-    --global-thead-color                : #{$background-lighter};
-}
+    --global-accent-color               : #e35d69;
+    --global-accent-color-hover         : #ea7480;
+    --global-accent-soft                : rgba(227, 93, 105, 0.07);
+    --global-accent-border              : rgba(227, 93, 105, 0.4);
+    --global-rule-color                 : #575151;
+    --global-pill-bg                    : #4a4545;
+    --global-pill-bg-hover              : #575151;
+    --global-pill-text                  : #ebe7e7;
 
+    --global-base-color                 : var(--global-accent-color);
+    --global-bg-color                   : #1b1919;
+    --global-footer-bg-color            : #151414;
+    --global-border-color               : #383434;
+    --global-dark-border-color          : #575151;
+    --global-code-background-color      : #242121;
+    --global-code-text-color            : #ebe7e7;
+    --global-fig-caption-color          : #a8a1a1;
+    --global-link-color                 : var(--global-accent-color);
+    --global-link-color-hover           : var(--global-accent-color-hover);
+    --global-link-color-visited         : var(--global-accent-color);
+    --global-masthead-link-color        : #ebe7e7;
+    --global-masthead-link-color-hover  : var(--global-accent-color);
+    --global-text-color                 : #ebe7e7;
+    --global-text-color-light           : #a8a1a1;
+    --global-thead-color                : #242121;
+}

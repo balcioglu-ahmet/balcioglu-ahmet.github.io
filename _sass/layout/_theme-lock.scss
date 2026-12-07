@@ -1,0 +1,29 @@
+/* ==========================================================================
+   THEME LOCK
+   Pages with `theme_lock` in their front matter (the ILB project page) keep
+   the site's colours from before the CV palette, and never go dark.
+   ========================================================================== */
+
+html[data-theme-lock],
+html[data-theme-lock][data-theme="dark"] {
+  color-scheme: light;
+
+  --global-base-color: #2f7f93;
+  --global-bg-color: #fff;
+  --global-footer-bg-color: #f2f3f3;
+  --global-border-color: #f2f3f3;
+  --global-dark-border-color: #bdc1c4;
+  --global-code-background-color: #fafafa;
+  --global-code-text-color: #313436;
+  --global-fig-caption-color: mix(#fff, #494e52, 25%);
+  --global-masthead-link-color: #494e52;
+  --global-masthead-link-color-hover: mix(#000, #7a8288, 25%);
+  --global-text-color: #494e52;
+  --global-text-color-light: #bdc1c4;
+  --global-thead-color: #f2f3f3;
+
+  --news-date-color: rgb(83, 30, 111);
+  --global-link-color: var(--news-date-color);
+  --global-link-color-hover: var(--news-date-color);
+  --global-link-color-visited: var(--news-date-color);
+}

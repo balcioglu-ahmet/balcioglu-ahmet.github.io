@@ -24,7 +24,9 @@ const browserPref = window.matchMedia('(prefers-color-scheme: dark)').matches ? 
 
 // Set the theme on page load or when explicitly called
 let setTheme = (theme) => {
+  // Pages with `theme_lock` in their front matter always use that theme
   const use_theme =
+    $("html").attr("data-theme-lock") ||
     theme ||
     localStorage.getItem("theme") ||
     $("html").attr("data-theme") ||

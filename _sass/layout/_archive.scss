@@ -93,8 +93,8 @@
 .publication-year {
   margin: 1.75rem 0 0.75rem;
   padding-bottom: 0.2rem;
-  border-bottom: 1px solid var(--global-border-color);
-  color: #8a8a8a;
+  border-bottom: 1px solid var(--global-rule-color);
+  color: var(--global-text-color-light);
   font-size: $type-size-4;
   font-weight: 700;
   text-align: right;
@@ -128,24 +128,19 @@
   display: inline-block;
   margin-bottom: 0.35rem;
   padding: 0.1rem 0.45rem;
-  border: 1px solid rgba(47, 127, 147, 0.35);
+  border: 1px solid var(--global-accent-border);
   border-radius: $border-radius;
-  background: rgba(47, 127, 147, 0.11);
-  color: var(--global-base-color);
+  background: var(--global-accent-soft);
+  color: var(--global-accent-color);
   font-size: 0.72rem;
   font-weight: 700;
   line-height: 1.35;
 }
 
 .publication-list__abbr--preprints {
-  border-color: rgba(185, 126, 23, 0.42);
-  background: rgba(185, 126, 23, 0.13);
-  color: #8a5b0b;
-}
-
-.publication-list__abbr--conferences {
-  border-color: rgba(47, 127, 147, 0.42);
-  background: rgba(47, 127, 147, 0.12);
+  border-color: var(--global-rule-color);
+  background: transparent;
+  color: var(--global-text-color-light);
 }
 
 .publication-list__title {
@@ -208,31 +203,27 @@
 .publication-list__button {
   display: inline-block;
   padding: 0.1rem 0.45rem;
-  border: 1px solid rgba(47, 127, 147, 0.35);
+  border: 1px solid var(--global-accent-border);
   border-radius: $border-radius;
-  background: rgba(47, 127, 147, 0.11);
-  color: var(--global-base-color);
+  background: var(--global-accent-soft);
+  color: var(--global-accent-color) !important;
   font-size: 0.72rem;
   font-weight: 700;
   line-height: 1.35;
+  transition: $global-transition;
 }
 
 .publication-list__button:hover {
-  border-color: rgba(47, 127, 147, 0.55);
-  background: rgba(47, 127, 147, 0.18);
+  border-color: var(--global-accent-color);
 }
 
 .publication-list__button--project {
-  border-color: rgba(185, 126, 23, 0.42);
-  background: rgba(185, 126, 23, 0.13);
-  color: #8a5b0b;
+  border-color: var(--global-accent-color);
+  background: var(--global-bg-color);
 }
 
-html[data-theme="dark"] {
-  .publication-list__abbr--preprints,
-  .publication-list__button--project {
-    color: #f2c66d;
-  }
+.publication-list__button--project:hover {
+  background: var(--global-accent-soft);
 }
 
 

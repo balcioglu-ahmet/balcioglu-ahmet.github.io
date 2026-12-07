@@ -1,6 +1,7 @@
 ---
 layout: paper
 title: "ILB"
+seo_title: "Identifiable Latent Bandits"
 permalink: /identifiable-latent-bandits/
 hide_masthead: true
 theme_lock: light   # keeps the pre-CV colours and disables dark mode

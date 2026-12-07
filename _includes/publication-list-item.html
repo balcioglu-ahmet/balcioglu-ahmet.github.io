@@ -32,7 +32,11 @@
     {{ publication_title }}
   </h3>
 
-  {% if post.citation %}
+  {% assign pub_year = post.date | date: "%Y" %}
+  {% if post.authors or post.venue %}
+    {% if post.authors %}<p class="publication-list__authors">{{ post.authors }}</p>{% endif %}
+    {% if post.venue %}<p class="publication-list__venue">{{ post.venue }}{% unless post.venue contains pub_year %}, {{ pub_year }}{% endunless %}</p>{% endif %}
+  {% elsif post.citation %}
     <p class="publication-list__citation">{{ post.citation }}</p>
   {% endif %}
 

@@ -10,6 +10,18 @@
 
 <script>
   document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+
+  // Apply dark mode before the first paint, so dark-mode visitors don't see a light flash.
+  // Same rules as setTheme() in assets/js/_main.js; pages with theme_lock are left alone.
+  (function () {
+    var root = document.documentElement;
+    if (root.hasAttribute("data-theme-lock")) return;
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    var dark = saved === "dark" ||
+      (saved !== "light" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    if (dark) root.setAttribute("data-theme", "dark");
+  })();
 </script>
 
 <!-- For all browsers -->

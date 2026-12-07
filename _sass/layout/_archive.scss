@@ -391,3 +391,16 @@
     }
   }
 }
+
+/* Touch screens: easier-to-tap paper / code / project buttons */
+@media (max-width: 600px), (pointer: coarse) {
+  .publication-list__links,
+  .talk-list__links {
+    gap: 0.6rem;
+  }
+
+  .publication-list__button {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.8rem;
+  }
+}

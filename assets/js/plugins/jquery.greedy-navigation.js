@@ -13,9 +13,16 @@ var $hlinks = $('#site-nav .hidden-links');
 
 var breaks = [];
 
+// On phones every page link lives behind the menu button; otherwise use the space there is
+var phoneNav = window.matchMedia("(max-width: 600px)");
+function navSpace() {
+  if (phoneNav.matches) return 0;
+  return $btn.hasClass("hidden") ? $nav.width() : $nav.width() - $btn.width() - 30;
+}
+
 function updateNav() {
 
-  var availableSpace = $btn.hasClass('hidden') ? $nav.width() : $nav.width() - $btn.width() - 30;
+  var availableSpace = navSpace();
 
   // The visible list is overflowing the nav
   if ($vlinks.width() > availableSpace) {
@@ -27,7 +34,7 @@ function updateNav() {
       // Move item to the hidden list
       $vlinks.children("*:not(.persist)").last().prependTo($hlinks);
 
-      availableSpace = $btn.hasClass("hidden") ? $nav.width() : $nav.width() - $btn.width() - 30;
+      availableSpace = navSpace();
 
       // Show the dropdown btn
       $btn.removeClass("hidden");

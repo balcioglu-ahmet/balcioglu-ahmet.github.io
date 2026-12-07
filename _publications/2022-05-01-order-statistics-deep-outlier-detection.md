@@ -4,7 +4,7 @@ collection: publications
 category: theses
 excerpt: "Conference presentation on order statistics based training and scoring algorithms for deep outlier detection."
 date: 2022-05-01
-venue: "Yildiz Technical University"
+venue: "MSc thesis, Yıldız Technical University"
 abbr: "YTU"
 authors: "Ahmet Zahid Balcıoğlu"
 publication_details: "YTU 2022"

@@ -1,8 +1,23 @@
+{% comment %}
+  entries: the news items
+  limit:   show at most this many
+  months:  only show items from the last N months (counted from the build date) ...
+  min:     ... but always show at least this many of the latest items
+{% endcomment %}
 {% assign news_entries = include.entries | sort: "date" | reverse %}
 {% assign news_limit = include.limit | default: news_entries.size %}
+{% assign news_min = include.min | default: 0 %}
+{% if include.months %}
+  {% assign news_window = include.months | times: 2629800 %}{% comment %} average month in seconds {% endcomment %}
+  {% assign news_cutoff = site.time | date: "%s" | minus: news_window %}
+{% endif %}
 
 <ul class="news-list">
 {% for news_item in news_entries limit: news_limit %}
+  {% if include.months and forloop.index > news_min %}
+    {% assign news_time = news_item.date | date: "%s" | plus: 0 %}
+    {% if news_time < news_cutoff %}{% break %}{% endif %}
+  {% endif %}
   {% assign news_text = news_item.content | markdownify | remove: "<p>" | remove: "</p>" | strip %}
   <li>
     <time class="news-list__date" datetime="{{ news_item.date | date_to_xmlschema }}">{{ news_item.date | date: "%b %-d, %Y" }}</time>

@@ -46,8 +46,9 @@
 }
 
 .cv-page {
+  // the PDF viewer speaks for itself; the title stays in the tab
   .page__title {
-    text-align: left;
+    display: none;
   }
 
   @include breakpoint($large) {

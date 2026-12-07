@@ -386,3 +386,10 @@
     margin-left: 0;
   }
 }
+
+/* Narrow screens (profile shown as a compact row above the page):
+   less empty space under the header, more between the profile and the page title */
+@media screen and (max-width: $sidebar-screen-min-width - 1px) {
+  #main { margin-top: 1em; }
+  .sidebar { margin-top: 0; margin-bottom: 1.75em; }
+}

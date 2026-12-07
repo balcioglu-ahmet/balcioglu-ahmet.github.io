@@ -454,3 +454,17 @@
     }
   }
 }
+
+/* Phones: the page links live behind the menu button, so keep the
+   theme toggle at the right, next to that button, instead of mid-header */
+@media (max-width: 600px) {
+  .greedy-nav .visible-links {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding-right: 3.5rem; /* room for the menu button */
+
+    #theme-toggle { margin-left: auto; }
+  }
+}

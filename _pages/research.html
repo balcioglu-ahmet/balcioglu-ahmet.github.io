@@ -8,7 +8,7 @@ author_profile: true
 talks_since: 2023
 ---
 
-<p class="publications-intro"> More about my research and selected talks.</p>
+<p class="publications-intro"> More about my research and selected recent talks.</p>
 {% if site.talkmap_link == true %}
 <p style="text-decoration:none;"><a href="/talkmap.html">See a map of all the places I've given a talk!</a></p>
 {% endif %}
@@ -25,11 +25,11 @@ talks_since: 2023
 
   {% if post_year != current_year %}
     {% if current_year != "" %}
-      </ol>
+      </ul>
     {% endif %}
 
     <h3 class="talk-year">{{ post_year }}</h3>
-    <ol class="talk-list">
+    <ul class="talk-list">
     {% assign current_year = post_year %}
   {% endif %}
 
@@ -37,5 +37,5 @@ talks_since: 2023
 {% endfor %}
 
 {% if current_year != "" %}
-  </ol>
+  </ul>
 {% endif %}

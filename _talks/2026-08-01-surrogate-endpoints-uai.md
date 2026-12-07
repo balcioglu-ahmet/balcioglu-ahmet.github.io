@@ -6,4 +6,5 @@ venue: "UAI 2026"
 date: 2026-08-01
 slidesurl: "https://proceedings.mlr.press/v337/margueritte26a.html"
 linklabel: "paper"
+location: "Amsterdam, Netherlands"
 ---

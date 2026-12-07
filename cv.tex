@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+
+% ---- Packages ---------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{libertinus}                 % serif text font with true small caps
+\usepackage[a4paper,left=2cm,right=2cm,top=1.6cm,bottom=2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{fontawesome5}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+% ---- Theme ------------------------------------------------------------------
+%\definecolor{accent0}{HTML}{D2042D}  % carmine; old main colour
+%\colorlet{darkaccent}{accent0!88!black} % darker tone for url and links, B90428
+\definecolor{accent}{HTML}{B90428}  % new main colour everything
+\colorlet{muted}{black!60}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=accent,
+  linkcolor=accent,
+  pdftitle={Curriculum Vitae -- Ahmet Balc{\i}o\u{g}lu},
+  pdfauthor={Ahmet Balc{\i}o\u{g}lu},
+}
+
+\setlength{\parindent}{0pt}
+\linespread{1.04}
+
+% ---- Header helpers ---------------------------------------------------------
+% \cps: coloured pipe separator
+\newcommand{\cps}{{\color{accent}\enspace\textbar\enspace}}
+% \contactitem{icon}{url}{text}: leave url empty for plain text; icons line up in a right-hand column
+\newcommand{\contactitem}[3]{%
+  \ifblank{#2}{#3}{\href{#2}{\textcolor{black}{#3}}}\enspace\makebox[1.2em][c]{\color{accent}#1}}
+
+% ---- Section headings: small caps followed by a rule ------------------------
+\newcommand{\sectionrule}[1]{#1\enspace{\color{black!25}\leaders\hrule height 0.62ex depth -0.55ex\hfill\kern0pt}}
+\titleformat{\section}{\Large\scshape\color{accent}}{}{0em}{\sectionrule}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\pretocmd{\section}{\needspace{8\baselineskip}}{}{}  % keep headings with their first entry
+
+% ---- Entry macros -----------------------------------------------------------
+% \cventry{Institution}{Dates}{Degree or role}{Location}
+\newcommand{\cventry}[4]{%
+  \par\addvspace{6pt}\needspace{4\baselineskip}%
+  {\bfseries #1}\hfill{\itshape\color{muted}#2}\par\nopagebreak
+  \ifblank{#3#4}{}{{\itshape #3}\hfill{\small\color{muted}#4}\par\nopagebreak}}
+
+% \cvdetail{Label}{Text}: an indented "Label: text" line inside an entry
+\newcommand{\cvdetail}[2]{{\par\leftskip=1.2em{\color{muted}#1:}\ #2\par}}
+
+% \cvproject{Title}{Dates}: a project heading under a \cventry
+\newcommand{\cvproject}[2]{%
+  \par\addvspace{3pt}\needspace{3\baselineskip}\hspace*{1.2em}{\bfseries\itshape #1}\hfill{\small\itshape\color{muted}#2}\par\nopagebreak}
+
+% \dateditem{Text}{Date}: list item with a right-aligned date; the date moves
+% to its own line (still right-aligned) when it does not fit after the text
+\newcommand{\dateditem}[2]{\item #1{\unskip\nobreak\hfil\penalty50\hskip1.5em\hbox{}\nobreak\hfill
+  {\small\itshape\color{muted}#2}\parfillskip=0pt\finalhyphendemerits=0\par}}
+
+% \talk{Title}{Venue}{Date}: title with a right-aligned date, venue on the line below
+\newcommand{\talk}[3]{%
+  \item\parbox[t]{\dimexpr\linewidth-5em\relax}{\raggedright\textit{#1}\\{\small\color{muted}#2}}%
+  \hfill{\small\itshape\color{muted}#3}}
+
+% \cvskill{Label}{Text}: label column with hanging text
+\newlength{\skillwidth}
+\setlength{\skillwidth}{8.2em}
+\newcommand{\cvskill}[2]{%
+  \par\addvspace{2pt}\hangindent=\skillwidth\hangafter=1
+  \makebox[\skillwidth][l]{\bfseries #1}#2\par}
+
+\newlist{cvitems}{itemize}{2}
+\setlist[cvitems,1]{label={\small\textbullet}, leftmargin=2.4em, labelsep=0.5em,
+  itemsep=1pt, parsep=0pt, topsep=2pt}
+\setlist[cvitems,2]{label={\scriptsize$\circ$}, leftmargin=1.2em, itemsep=0pt, topsep=0pt}
+
+\newlist{publist}{enumerate}{1}
+\setlist[publist]{label={\color{accent}[\arabic*]}, leftmargin=2.4em, labelsep=0.5em,
+  itemsep=4pt, parsep=0pt, topsep=2pt}
+
+\newcommand{\firstauthor}{\textsuperscript{\color{accent}$\star$}}  % marks a first-author publication
+\newcommand{\me}{\textbf{A.\,Z.~Balc{\i}o\u{g}lu}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+% ---- Footer -----------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+% month and year of compilation, e.g. "Dec 2026"
+\newcommand{\monthyear}{\ifcase\month\or Jan\or Feb\or Mar\or Apr\or May\or Jun\or Jul\or Aug\or Sep\or Oct\or Nov\or Dec\fi\ \number\year}
+\fancyfoot[L]{\small\color{muted}Ahmet Balc{\i}o\u{g}lu}
+\fancyfoot[R]{\small\color{muted}\monthyear\cps\thepage\,/\,\pageref*{LastPage}}
+
+\begin{document}
+
+% ---- Header -----------------------------------------------------------------
+% Name and position on the left, contact details stacked on the right
+\begin{minipage}[c]{0.62\linewidth}
+  {\fontsize{28}{32}\selectfont\scshape\color{accent}Ahmet Balc{\i}o\u{g}lu}\par
+  \vspace{6pt}
+  {\large Gothenburg, Sweden \cps \href{mailto:ahmet.balcioglu@chalmers.se}{\textcolor{black}{ahmet.balcioglu@chalmers.se}}}\par
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.36\linewidth}
+  \raggedleft\small
+  \contactitem{\faGlobe}{https://balcioglu-ahmet.github.io}{balcioglu-ahmet.github.io}\\[1pt]
+  \contactitem{\faGraduationCap}{https://scholar.google.com/citations?user=uwaIuxEAAAAJ}{Google Scholar}\\[1pt]
+  \contactitem{\faGithub}{https://github.com/Selozhd}{github.com/Selozhd}
+\end{minipage}
+\par\vspace{10pt}
+{\color{accent}\hrule height 1.2pt}
+
+% ---- Research interests -----------------------------------------------------
+\section{Research Interests}
+I am interested in developing machine learning methods for improving decision-making with applications in healthcare. My work develops sample-efficient methods that have causal identifiability guarantees for downstream tasks. I am also interested in foundational research about the methods themselves. Previously, I worked on neural graphics, outlier detection, and natural language processing. 
+\cvdetail{Keywords}{Causal inference, surrogate endpoints, identifiable representation learning}
+
+% ---- Education --------------------------------------------------------------
+\section{Education}
+\cventry{Chalmers University of Technology}{Sep 2023 -- Present}
+  {PhD Candidate in Computer Science}{Gothenburg, Sweden}
+  \cvdetail{Half-way Seminar}{Improving decision-making by learning surrogate outcomes and instance representations}
+  \cvdetail{Advisors}{Fredrik D.~Johansson and Devdatt Dubhashi}
+  \cvdetail{Funding}{Wallenberg AI, Autonomous Systems and Software Program (WASP)}
+
+\cventry{Y{\i}ld{\i}z Technical University}{Aug 2022}
+  {Master of Science in Statistics}{Istanbul, Turkey}
+  \cvdetail{Thesis}{Order statistics based training and scoring algorithms for deep outlier detection}
+  \cvdetail{Advisor}{Erhan Çene}
+
+\cventry{Boğaziçi University}{Feb 2020 -- Feb 2021}
+  {Visiting Graduate Student at the Department of Mathematics}{Istanbul, Turkey}
+
+\cventry{University of Toronto}{Nov 2018}
+  {Honours Bachelor of Science}{Toronto, Canada}
+  \cvdetail{Programme}{Major in Physics; Minors in Mathematics and Statistics}
+
+% ---- Publications -----------------------------------------------------------
+\section{Publications}
+First or joint first author publications are marked with {\color{accent}$\star$}.
+\begin{publist}
+  \item\label{pub:surrogate} A.-U.~Margueritte, \me\firstauthor, J.\,H.~Krijthe, D.~Zachariah, F.\,D.~Johansson.
+    \textit{Learning plug-in surrogate endpoints for randomized experiments.}
+    {Conference on Uncertainty in Artificial Intelligence (UAI)}, PMLR 337:4272--4298, 2026.
+    \href{https://proceedings.mlr.press/v337/margueritte26a.html}{PMLR} \cps \arxiv{2605.12051}.
+  \item\label{pub:bandits} \me\firstauthor, N.~Mwai, E.~Carlsson, F.\,D.~Johansson.
+    \textit{Identifiable latent bandits: Leveraging observational data for personalized decision-making.}
+    {Transactions on Machine Learning Research (TMLR)}, 2026.
+    \href{https://openreview.net/forum?id=SvkZ76wKpu}{OpenReview} \cps \arxiv{2407.16239}.\\
+    {\small Earlier version presented at the ICML 2024 Workshop on Reinforcement Learning and Control.}
+  \item\label{pub:outliers} \me\firstauthor, O.~Gürerk.
+    \textit{On a notion of outliers based on ratios of order statistics.}
+    Preprint, 2022. \arxiv{2207.13068}.
+  \item\label{pub:thesis} \me\firstauthor.
+    \textit{Order statistics based training and scoring algorithms for deep outlier detection.}
+    MSc thesis, Y{\i}ld{\i}z Technical University, 2022; presented at the 8th International Conference on
+    Advanced Statistics (ICAS).
+  \item\label{pub:slot} \me\firstauthor.
+    \textit{Adaptive slot-filling for Turkish natural language understanding.}
+    7th International Conference on Computer Science and Engineering (UBMK), IEEE, 2022.
+\end{publist}
+
+% ---- Research projects ------------------------------------------------------
+\section{Ongoing Projects}
+  \cvproject{Downstream guarantees for unsupervised learning}{In preparation for ICML 2027}
+  \begin{cvitems}
+    \item Analyzing several unsupervised representation learning methods within a common linear framework.
+    \item Deriving guarantees for linear probes on learned representations from a robust-optimization perspective.
+    \item Min--max bounds for downstream tasks.
+  \end{cvitems}
+%
+%
+  \cvproject{Surrogate endpoints with partially observed mediators}{In preparation for ICML 2027}
+  \begin{cvitems}
+    \item Estimating causal effects from data in which treatments and outcomes are not observed together.
+    \item Sample-efficient new estimators for settings with observed and partially observed mediators.
+  \end{cvitems}
+%
+
+% ---- Teaching ---------------------------------------------------------------
+\section{Teaching}
+\cventry{Sahlgrenska University Hospital}{}{Lecturer}{Gothenburg, Sweden}
+  \begin{cvitems}
+    \dateditem{Artificial Intelligence in health and healthcare}{Winter 2025, 2026}
+  \end{cvitems}
+
+\cventry{Chalmers University of Technology}{}{Master's Thesis Supervision}{Gothenburg, Sweden}
+  \begin{cvitems}
+    \dateditem{Downstream guarantees for non-linear ICA}{Winter 2025}\nopagebreak
+      {\small\color{muted}Students: Ziyuan Wang \& Anton Levinsson}\par
+  \end{cvitems}
+\par\addvspace{3pt}{\itshape Teaching Assistant}\par\nopagebreak
+  \begin{cvitems}
+    \dateditem{TDA251 -- Advanced Algorithms}{Fall 2026}
+    \dateditem{TIN092 -- Algorithms}{Winter 2024 -- Present}
+    \dateditem{DIT407 -- Introduction to Data Science and AI}{Winter 2024}
+  \end{cvitems}
+%
+\cventry{Y{\i}ld{\i}z Technical University, Department of Statistics}{}{Student Assistant}{Istanbul, Turkey}
+  \begin{cvitems}
+    \dateditem{IST5110 -- Advanced Regression Analysis}{Winter 2020}
+    \dateditem{IST3121 -- Regression Analysis I}{Fall 2019}
+  \end{cvitems}
+
+% ---- Employment -------------------------------------------------------------
+\section{Industry Experience}
+\cventry{ART Labs}{Jan 2022 -- Aug 2023}{AI Engineer, Artificial Intelligence Team}{Istanbul, Turkey}
+  \begin{cvitems}
+    \item Led a 3D reconstruction team generating high-quality 3D representations of shoes from a few images.
+    \item Built a neural radiance field (NeRF) based pipeline for 3D content generation.
+    \item In house framework of 3D research library for fast prototyping of neural rendering research.
+  \end{cvitems}
+%
+\cventry{ETIYA Information Technologies}{Mar 2020 -- Dec 2021}{Specialist, Artificial Intelligence R\&D}{Istanbul, Turkey}
+  \begin{cvitems}
+   \item Research project on \textit{adaptive slot-filling}: A transformer and conditional random field model with a new tokenizer-based stemming method for Turkish; presented at UBMK 2022~\ref{pub:slot}.
+    \item Developed deep learning and machine learning algorithms for natural language processing such as slot-filling model and anomaly detection.
+    \item Maintained products together with product and backend teams.
+  \end{cvitems}
+%
+%\cventry{Standart Insulation Materials Inc.}{Nov 2018 -- Sep 2019}{Analyst, R\&D Team}{}
+%  \begin{cvitems}
+%    \item Developed an LSTM-based model for the cost--benefit analysis of a solar power investment,
+%      working with solar power companies.
+%  \end{cvitems}
+
+%
+%
+%
+% ---- Talks ------------------------------------------------------------------
+\section{Selected Talks}
+\cventry{Conferences and Workshops}{}{}{}
+  \begin{cvitems}[itemsep=3pt]
+    \talk{Learning plug-in surrogate endpoints for randomized experiments}{Poster, UAI 2026}{Aug 2026}
+    \talk{Identifiable latent bandits: Leveraging observational data for personalized decision-making}{Poster, ICML 2024 Workshop on Reinforcement Learning and Control}{Jul 2024}
+    \talk{Adaptive slot-filling for Turkish natural language understanding}{Oral, 7th International Conference on Computer Science and Engineering (UBMK)}{Sep 2022}
+    \talk{ Order statistics based training and scoring algorithms for deep outlier detection}{Oral, 8th International Conference on Advanced Statistics (ICAS)}{May 2022}
+  \end{cvitems}
+
+\cventry{Seminars}{}{}{}
+  \begin{cvitems}[itemsep=3pt]
+    \talk{Learning effect-matched surrogate endpoints for randomized experiments}{Heart Institute, University of Toronto}{Aug 2026}
+    \talk{Improving decision-making by learning surrogate outcomes and instance representations}{Half-way Seminar, CSE Department, Chalmers}{Oct 2026}
+    \talk{Learning plug-in surrogate endpoints for randomized experiments}{Vector Institute, University of Toronto}{Aug 2026}
+    \talk{Causality, decision-making and generalization}{Sahlgrenska University Hospital}{Feb 2025}
+    \talk{Noise contrastive estimation and applications to representation learning}{DSAI Seminars, CSE Department, Chalmers}{Nov 2024}
+    \talk{Identifiable latent bandits}{Vector Institute, University of Toronto}{Oct 2024}
+    \talk{Downstream applications of non-linear independent component analysis}{Healthy AI Lab, Chalmers}{Sep 2024}
+    \talk{Variational autoencoders for non-linear independent component analysis}{Healthy AI Lab, Chalmers}{Nov 2023}
+    %\talk{Outliers and anomalies}{Probability and Statistics Seminars, Boğaziçi University}{Jan 2021}
+    \talk{Concentration of measure and almost spherical sections}{Graduate Seminars in Analysis, Boğaziçi University}{Jan 2021}
+    \talk{Deep learning solutions of differential equations}{Graduate Student Seminars, Y{\i}ld{\i}z Technical University}{Dec 2020}
+    %\talk{Dimension reduction techniques for discrete data}{Graduate Student Seminars, Y{\i}ld{\i}z Technical University}{Nov 2020}
+    %\talk{Martingales and the Black--Scholes equation} {Probability and Statistics Seminars, Boğaziçi University}{Jun 2020}
+  \end{cvitems}
+
+% ---- Service ----------------------------------------------------------------
+\section{Leadership, Awards and Miscellaneous}
+\begin{cvitems}[leftmargin=1.2em]
+  \dateditem{\textbf{Member}, WASP PhD Student Council, Sweden}{Apr 2025 -- Present}
+  \dateditem{\textbf{Member}, PhD Student Council, CSE Department, Chalmers}{Nov 2023 -- Nov 2024}
+  \dateditem{\textbf{Doctoral scholarship}, Wallenberg AI, Autonomous Systems and Software Program}{2023}
+  \dateditem{\textbf{Organizer}, Y{\i}ld{\i}z Technical University Data Science Society Datathon}{May 2020}
+  \dateditem{\textbf{Member}, Y{\i}ld{\i}z Technical University Data Science Society}{Mar 2020 -- Aug 2022}
+  \dateditem{\textbf{Vice President} (2017--2018) and \textbf{Member}, University of Toronto Go Club}{Sep 2015 -- Sep 2018}
+  \dateditem{\textbf{Member}, Physics and Astronomy Students' Association, University of Toronto}{Sep 2013 -- Apr 2018}
+  \dateditem{\textbf{Member}, UTFOLD; \href{https://utfold.com/about-fold/guinness-world-record-attempt/}{Guinness world record attempt} for cancer awareness}{Aug 2014}
+  \dateditem{\textbf{Dean's List}, Faculty of Arts \& Science, University of Toronto}{Jun 2014}
+  \dateditem{\textbf{Bronze Medal}, University Physics Competition}{Nov 2013}
+\end{cvitems}
+\end{document}

@@ -39,7 +39,7 @@
   {% if has_pdf or has_project or has_code %}
     <p class="publication-list__links">
       {% if has_pdf %}
-        <a class="publication-list__button" href="{{ pdf_url }}">pdf</a>
+        <a class="publication-list__button" href="{{ pdf_url }}">{{ post.paperlabel | default: "paper" }}</a>
       {% endif %}
       {% if has_project %}
         <a class="publication-list__button publication-list__button--project" href="{{ project_url }}">project page</a>

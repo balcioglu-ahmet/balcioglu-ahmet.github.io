@@ -9,7 +9,8 @@ abbr: "YTU"
 authors: "Ahmet Zahid Balcıoğlu"
 publication_details: "YTU 2022"
 paperurl: "/files/icas_2022.pdf"
-projecturl: "https://github.com/Selozhd/meta-outliers"
+projecturl: ""
+codeurl: "https://github.com/Selozhd/meta-outliers"
 citation: "Ahmet Zahid Balcıoğlu. &quot;Order Statistics Based Training and Scoring Algorithms for Deep Outlier Detection.&quot; MSc Thesis Yildiz Technical University, 2022."
 ---
 

@@ -16,3 +16,6 @@ main:
 
   - title: "research"
     url: /research/
+
+  - title: "cv"
+    url: /cv/

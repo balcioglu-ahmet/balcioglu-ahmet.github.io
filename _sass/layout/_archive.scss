@@ -90,6 +90,24 @@
   font-size: 0.95em;
 }
 
+.research-section {
+  margin: 2rem 0 0.75rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--global-border-color);
+  font-size: $type-size-4;
+}
+
+.research-projects {
+  margin: 0 0 1.5rem 1.25rem;
+  padding-left: 0.8rem;
+
+  li {
+    margin-bottom: 0.6rem;
+    font-size: 0.95em;
+    line-height: 1.5;
+  }
+}
+
 .publication-year {
   margin: 1.75rem 0 0.75rem;
   padding-bottom: 0.2rem;

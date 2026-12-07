@@ -1,8 +1,8 @@
 ---
-title: "Noise Contrastive Estimation and Applications to Representation Learning"
+title: "Noise contrastive estimation and applications to representation learning"
 collection: talks
 type: "Seminar"
-venue: "DSAI Seminars at CSE, Chalmers"
+venue: "DSAI Seminars, CSE Department, Chalmers"
 date: 2024-11-01
 location: "Gothenburg, Sweden"
 ---

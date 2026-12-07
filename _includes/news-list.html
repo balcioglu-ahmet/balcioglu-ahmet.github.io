@@ -3,7 +3,7 @@
 
 <ul class="news-list">
 {% for news_item in news_entries limit: news_limit %}
-  {% assign news_text = news_item.text | markdownify | remove: "<p>" | remove: "</p>" | strip %}
+  {% assign news_text = news_item.content | markdownify | remove: "<p>" | remove: "</p>" | strip %}
   <li>
     <time class="news-list__date" datetime="{{ news_item.date | date_to_xmlschema }}">{{ news_item.date | date: "%b %-d, %Y" }}</time>
     <span class="news-list__text">{{ news_text }}</span>

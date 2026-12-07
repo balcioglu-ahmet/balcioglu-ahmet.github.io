@@ -3,6 +3,7 @@
 {% assign publication_title = post.title | markdownify | remove: "<p>" | remove: "</p>" | strip %}
 {% assign has_pdf = false %}
 {% assign has_project = false %}
+{% assign has_code = false %}
 
 {% if post.paperurl and post.paperurl != "" %}
   {% assign has_pdf = true %}
@@ -22,6 +23,10 @@
   {% endif %}
 {% endif %}
 
+{% if post.codeurl and post.codeurl != "" %}
+  {% assign has_code = true %}
+{% endif %}
+
 <li class="publication-list__item">
   <h3 class="publication-list__title">
     {{ publication_title }}
@@ -31,13 +36,16 @@
     <p class="publication-list__citation">{{ post.citation }}</p>
   {% endif %}
 
-  {% if has_pdf or has_project %}
+  {% if has_pdf or has_project or has_code %}
     <p class="publication-list__links">
       {% if has_pdf %}
         <a class="publication-list__button" href="{{ pdf_url }}">pdf</a>
       {% endif %}
       {% if has_project %}
         <a class="publication-list__button publication-list__button--project" href="{{ project_url }}">project page</a>
+      {% endif %}
+      {% if has_code %}
+        <a class="publication-list__button" href="{{ post.codeurl }}">code</a>
       {% endif %}
     </p>
   {% endif %}

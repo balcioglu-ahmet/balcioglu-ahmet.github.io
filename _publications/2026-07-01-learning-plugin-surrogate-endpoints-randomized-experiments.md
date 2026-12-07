@@ -4,10 +4,11 @@ collection: publications
 category: conferences
 excerpt: "Learning plug-in surrogate endpoints for randomized experiments"
 date: 2026-07-01
-venue: "arXiv"
-abbr: "arXiv"
+venue: "Conference on Uncertainty in Artificial Intelligence (UAI)"
+abbr: "UAI"
 authors: "Alessandro-Umberto Margueritte, Ahmet Zahid Balcıoğlu, Jesse H. Krijthe, Dave Zachariah, and Fredrik D. Johansson"
-paperurl: "http://arxiv.org/abs/2605.12051"
+paperurl: "https://proceedings.mlr.press/v337/margueritte26a.html"
 projecturl: ""
-citation: "Alessandro-Umberto Margueritte, Ahmet Zahid Balcıoğlu, Jesse H. Krijthe, Dave Zachariah, and Fredrik D. Johansson. &quot;Learning plug-in surrogate endpoints for randomized experiments.&quot; arXiv, 2026."
+codeurl: "https://github.com/Healthy-AI/causal-plugin-surrogates"
+citation: "Alessandro-Umberto Margueritte, Ahmet Zahid Balcıoğlu, Jesse H. Krijthe, Dave Zachariah, and Fredrik D. Johansson. &quot;Learning plug-in surrogate endpoints for randomized experiments.&quot; Conference on Uncertainty in Artificial Intelligence (UAI), 2026."
 ---

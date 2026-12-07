@@ -9,7 +9,8 @@ abbr: "arXiv"
 authors: "Ahmet Zahid Balcıoğlu and Oğuz Gürerk"
 publication_details: "arXiv preprint"
 paperurl: "https://arxiv.org/pdf/2207.13068"
-projecturl: "https://github.com/Selozhd/orderstats"
+projecturl: ""
+codeurl: "https://github.com/Selozhd/orderstats"
 citation: "Ahmet Zahid Balcıoğlu and Oğuz Gürerk. &quot;On a notion of outliers based on ratios of order statistics.&quot; arXiv 2022."
 ---
 

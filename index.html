@@ -10,14 +10,15 @@ author_profile: true
   and <a href="https://sites.google.com/view/devdattdubhashi/home">Devdatt Dubhashi</a> in the <a href="https://www.healthyai.se">Healthy AI Lab</a>.
   I received an Honours Bachelor of Science from the University of Toronto in November 2018, where I majored in physics and minored in mathematics and statistics.
   I obtained my master's in statistics at Yildiz Technical University in August 2022.
-  Before joining at Chalmers, I worked as an ML Engineer at <a href="https://www.etiya.com/">Etiya</a> on anomaly detection systems and as a Neural Graphics Engineer at <a href="https://www.artlabs.ai/">artlabs</a>.</p>
+  Before joining at Chalmers, I worked as an ML Engineer at Etiya on anomaly detection systems and as a Neural Graphics Engineer at artlabs.</p>
 
-<p>My research focuses on non-linear independent component analysis,
-  identifiable representations and their applications to decision-making, 
-  and contrastive learning with downstream performance guarantees. 
+<h2 class="no-underline">research</h2>
+<p>I am interested in developing machine learning methods for improving decision-making with applications in healthcare.
+  My work develops sample-efficient methods that have causal identifiability guarantees for downstream tasks.
+  I am also interested in foundational research about the methods themselves.
+  Previously, I worked on neural graphics, outlier detection, and natural language processing. 
   You can see my publications on the <a href="/publications/">publications</a> page.</p>
 
 <h2><a class="section-link" href="/news/">news</a></h2>
 
-{% assign news_page = site.pages | where: "path", "_pages/news.md" | first %}
-{% include news-list.html entries=news_page.news limit=5 %}
+{% include news-list.html entries=site.news limit=5 %}

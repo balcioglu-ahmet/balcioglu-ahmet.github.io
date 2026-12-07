@@ -36,6 +36,10 @@
     <p class="publication-list__citation">{{ post.citation }}</p>
   {% endif %}
 
+  {% if post.note and post.note != "" %}
+    <p class="publication-list__note">{{ post.note | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+  {% endif %}
+
   {% if has_pdf or has_project or has_code %}
     <p class="publication-list__links">
       {% if has_pdf %}

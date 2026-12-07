@@ -178,6 +178,12 @@
   color: var(--global-text-color);
 }
 
+.publication-list__note {
+  margin: 0.15rem 0 0;
+  color: var(--global-text-color-light);
+  font-size: 0.85em;
+}
+
 .talk-list__details {
   color: var(--global-text-color);
 }

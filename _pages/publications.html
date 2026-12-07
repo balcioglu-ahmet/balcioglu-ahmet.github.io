@@ -14,11 +14,10 @@ author_profile: true
 {% include base_path %}
 
 {% assign publications_by_date = site.publications | sort: "date" | reverse %}
-{% assign last_publication_title = "Adaptive Slot-filling for Turkish Natural Language Understanding" %}
 {% assign current_year = "" %}
 
 {% for post in publications_by_date %}
-  {% if post.title == last_publication_title %}
+  {% if post.list_last %}
     {% assign last_publication = post %}
     {% continue %}
   {% endif %}

@@ -1,5 +1,5 @@
 ---
-title: "Order Statistics Based Training and Scoring Algorithms for Deep Outlier Detection"
+title: "Order statistics based training and scoring algorithms for deep outlier detection"
 collection: publications
 category: theses
 excerpt: "Conference presentation on order statistics based training and scoring algorithms for deep outlier detection."
@@ -12,7 +12,7 @@ paperurl: "/files/icas_2022.pdf"
 paperlabel: "slides"
 projecturl: ""
 codeurl: "https://github.com/Selozhd/meta-outliers"
-citation: "Ahmet Zahid Balcıoğlu. &quot;Order Statistics Based Training and Scoring Algorithms for Deep Outlier Detection.&quot; MSc Thesis Yildiz Technical University, 2022."
+citation: "Ahmet Zahid Balcıoğlu. &quot;Order statistics based training and scoring algorithms for deep outlier detection.&quot; MSc Thesis Yildiz Technical University, 2022."
 ---
 
 Conference presentation: [slides](/files/icas_2022.pdf).

@@ -167,6 +167,7 @@ include:
 exclude:
   - "*.sublime-project"
   - "*.sublime-workspace"
+  - "*.fetch"          # OneDrive sync temp files
   - .asset-cache
   - .bundle
   - .github
